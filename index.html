@@ -1,0 +1,229 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Fawad Khan – Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f1f4f8;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --accent: #6257e8;
+      --chip: #f0efff;
+      --border: #e6e8ef;
+      --shadow: 0 24px 70px rgba(24, 32, 56, .12);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10131b;
+      --card: #1a1e29;
+      --text: #f3f4fa;
+      --muted: #a5adbd;
+      --accent: #a49cff;
+      --chip: #29263f;
+      --border: #303646;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .profile-card {
+      position: relative;
+      width: min(100%, 440px);
+      overflow: hidden;
+      padding: 42px 38px 38px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+      animation: card-enter .65s ease-out both;
+    }
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .profile-card:hover { transform: translateY(-4px); box-shadow: 0 28px 76px rgba(24, 32, 56, .16); }
+      .skills li:hover { transform: translateY(-3px); }
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: .82rem;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .avatar {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      margin: 22px auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8176ff, #c1a7ff);
+      color: white;
+      font-size: 2rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 7vw, 2.25rem); line-height: 1.15; letter-spacing: -.04em; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: 1.05rem; }
+    .divider { height: 1px; margin: 28px 0 24px; background: var(--border); }
+    h2 { margin: 0 0 16px; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .skills li { padding: 9px 14px; border-radius: 999px; background: var(--chip); color: var(--accent); font-size: .9rem; font-weight: 650; transition: transform .2s ease; animation: skill-enter .45s ease-out both; }
+    .skills li:nth-child(1) { animation-delay: .18s; }
+    .skills li:nth-child(2) { animation-delay: .3s; }
+    .skills li:nth-child(3) { animation-delay: .42s; }
+    @keyframes skill-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .copy-email {
+      margin-top: 22px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .copy-email:hover { transform: translateY(-2px); opacity: .9; }
+    .copy-email:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .copy-message { min-height: 1.25em; margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+    .footer { margin: 20px 0 0; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 420px) {
+      .profile-card { padding: 46px 22px 28px; border-radius: 20px; }
+      .theme-toggle { top: 14px; right: 14px; }
+      .avatar { margin-top: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Dark mode</span>
+    </button>
+    <div class="avatar" aria-hidden="true">FK</div>
+    <p class="eyebrow">Hello, I'm</p>
+    <h1 id="profile-name">Fawad Khan</h1>
+    <p class="role">Frontend Web Developer</p>
+    <div class="divider"></div>
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical skills</h2>
+      <ul class="skills">
+        <li>React.js</li>
+        <li>Next.js</li>
+        <li>JavaScript</li>
+      </ul>
+    </section>
+    <button class="copy-email" id="copy-email" type="button">Copy Email</button>
+    <p class="copy-message" id="copy-message" role="status" aria-live="polite"></p>
+    <p class="footer">I build fast, responsive and modern websites.</p>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    const icon = document.getElementById('theme-icon');
+    const copyButton = document.getElementById('copy-email');
+    const copyMessage = document.getElementById('copy-message');
+    const email = 'fawadk.shalmani@gmail.com';
+    let messageTimer;
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = email;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('Copy command was unavailable');
+        }
+        copyMessage.textContent = 'Copied!';
+        clearTimeout(messageTimer);
+        messageTimer = setTimeout(() => { copyMessage.textContent = ''; }, 2000);
+      } catch {
+        copyMessage.textContent = 'Could not copy. Please copy fawadk.shalmani@gmail.com.';
+      }
+    });
+
+    function applyTheme(isDark) {
+      root.dataset.theme = isDark ? 'dark' : 'light';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      icon.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    try {
+      applyTheme(localStorage.getItem('profile-card-theme') === 'dark');
+    } catch {
+      applyTheme(false);
+    }
+
+    toggle.addEventListener('click', () => {
+      const isDark = root.dataset.theme !== 'dark';
+      applyTheme(isDark);
+      try {
+        localStorage.setItem('profile-card-theme', isDark ? 'dark' : 'light');
+      } catch {
+        // The theme still changes for this visit if storage is unavailable.
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
